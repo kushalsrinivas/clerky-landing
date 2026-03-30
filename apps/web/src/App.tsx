@@ -1,11 +1,10 @@
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
 import {
   Scale,
   FileText,
   MessageSquare,
   Shield,
-  Clock,
   Star,
   CheckCircle2,
   ArrowRight,
@@ -16,6 +15,10 @@ import {
   BadgeCheck,
   Upload,
   ListChecks,
+  Bell,
+  AlertTriangle,
+  ClipboardList,
+  Building2,
 } from "lucide-react"
 
 function FadeUp({
@@ -118,233 +121,100 @@ function IPhoneMockup({
   )
 }
 
-function DashboardScreen() {
+function ScreenImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="flex h-full w-full flex-col gap-2.5 bg-gradient-to-b from-[#0d1117] to-[#161b26] px-3 pt-7 pb-3">
-      <div className="flex items-center justify-between text-[10px] text-white/40">
-        <span>9:41</span>
-        <span>●●●</span>
-      </div>
-      <p className="text-[13px] font-medium text-white/70">
-        Good morning, Ravi 👋
-      </p>
-      <div className="rounded-lg border border-blue-500/20 bg-blue-500/10 p-2.5">
-        <p className="text-[9px] tracking-widest text-blue-400 uppercase">
-          Active Task
-        </p>
-        <p className="mt-1 text-[12px] font-semibold text-white">
-          Research HC judgment — Land Acquisition
-        </p>
-        <p className="mt-0.5 text-[10px] text-white/40">
-          Due in 18 hrs · ₹2,400 escrowed
-        </p>
-      </div>
-      <div className="flex gap-1.5">
-        <div className="flex-1 rounded-lg bg-white/5 p-2">
-          <p className="text-[15px] font-bold text-emerald-400">12</p>
-          <p className="text-[8px] text-white/35">Tasks done</p>
-        </div>
-        <div className="flex-1 rounded-lg bg-white/5 p-2">
-          <p className="text-[15px] font-bold text-blue-400">₹18k</p>
-          <p className="text-[8px] text-white/35">Earned</p>
-        </div>
-        <div className="flex-1 rounded-lg bg-white/5 p-2">
-          <p className="text-[15px] font-bold text-white">4.9★</p>
-          <p className="text-[8px] text-white/35">Rating</p>
-        </div>
-      </div>
-      <div className="rounded-lg border border-amber-500/15 bg-amber-500/5 p-2.5">
-        <p className="text-[9px] tracking-widest text-amber-400 uppercase">
-          New Bid Request
-        </p>
-        <p className="mt-1 text-[12px] font-semibold text-white">
-          Draft vakalatnama for civil suit
-        </p>
-        <p className="mt-0.5 text-[10px] text-white/40">
-          3 bids · Deadline tomorrow
-        </p>
-      </div>
-    </div>
+    <img
+      src={src}
+      alt={alt}
+      className="h-full w-full object-cover object-top"
+    />
   )
 }
 
-function TaskPostScreen() {
-  return (
-    <div className="flex h-full w-full flex-col gap-2 bg-[#0d1117] px-3 pt-7 pb-3">
-      <p className="text-[12px] font-semibold text-white">Post a Task</p>
-      <div className="rounded-md border border-blue-500/40 bg-white/5 p-2">
-        <p className="text-[8px] text-white/30">Task title</p>
-        <p className="text-[10px] text-white/80">
-          HC case research — Section 34 IPC
-        </p>
-      </div>
-      <div className="rounded-md border border-white/10 bg-white/5 p-2">
-        <p className="text-[8px] text-white/30">Category</p>
-        <p className="text-[10px] text-white/50">Legal Research</p>
-      </div>
-      <div className="rounded-md border border-white/10 bg-white/5 p-2">
-        <p className="text-[8px] text-white/30">Budget</p>
-        <p className="text-[10px] text-white/50">₹1,500 – ₹3,000</p>
-      </div>
-      <div className="flex flex-wrap gap-1">
-        <span className="rounded border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[8px] text-blue-400">
-          Research
-        </span>
-        <span className="rounded border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[8px] text-blue-400">
-          Drafting
-        </span>
-        <span className="rounded border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[8px] text-blue-400">
-          Urgent
-        </span>
-      </div>
-      <div className="mt-auto rounded-md bg-blue-500 py-2 text-center text-[11px] font-bold text-white">
-        Post Task →
-      </div>
+function WaitlistForm() {
+  const [email, setEmail] = useState("")
+  const [submitted, setSubmitted] = useState(false)
+
+  return submitted ? (
+    <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-6 py-3.5">
+      <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+      <span className="text-base font-medium text-emerald-400">
+        You're on the list!
+      </span>
     </div>
+  ) : (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (email.trim()) setSubmitted(true)
+      }}
+      className="flex w-full max-w-md flex-col gap-3 sm:flex-row"
+    >
+      <input
+        type="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@lawfirm.com"
+        className="flex-1 rounded-full border border-white/10 bg-white/5 px-5 py-3.5 text-base text-white placeholder-white/30 transition outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20"
+      />
+      <button
+        type="submit"
+        className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-500 px-7 py-3.5 text-base font-bold text-white transition-all hover:bg-blue-400 hover:shadow-[0_0_40px_rgba(59,130,246,0.45)]"
+      >
+        Join Waitlist
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </button>
+    </form>
   )
 }
 
-function BidsScreen() {
-  return (
-    <div className="flex h-full w-full flex-col gap-2 bg-[#0d1117] px-3 pt-7 pb-3">
-      <p className="text-[12px] font-semibold text-white">3 Bids Received</p>
-      {[
-        {
-          initials: "AK",
-          name: "Aarav Kumar",
-          rating: "4.9 · 87 tasks",
-          price: "₹2,200",
-          color: "bg-gradient-to-br from-emerald-400 to-emerald-800",
-          top: true,
-        },
-        {
-          initials: "PR",
-          name: "Priya Rao",
-          rating: "4.7 · 54 tasks",
-          price: "₹2,500",
-          color: "bg-gradient-to-br from-blue-400 to-blue-700",
-          top: false,
-        },
-        {
-          initials: "MS",
-          name: "Meera Singh",
-          rating: "4.8 · 120 tasks",
-          price: "₹1,900",
-          color: "bg-gradient-to-br from-amber-400 to-amber-700",
-          top: false,
-        },
-      ].map((bid) => (
-        <div
-          key={bid.initials}
-          className={`flex items-center gap-2 rounded-lg border p-2 ${bid.top ? "border-emerald-500/30 bg-emerald-500/5" : "border-white/7 bg-white/[0.03]"}`}
-        >
-          <div
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white ${bid.color}`}
-          >
-            {bid.initials}
-          </div>
-          <div className="flex-1">
-            <p className="text-[10px] font-semibold text-white">{bid.name}</p>
-            <p className="text-[8px] text-white/40">⭐ {bid.rating}</p>
-          </div>
-          <p className="text-[11px] font-bold text-amber-300">{bid.price}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function WorkspaceScreen() {
-  return (
-    <div className="flex h-full w-full flex-col gap-2 bg-[#0d1117] px-3 pt-7 pb-3">
-      <p className="text-[10px] font-medium text-white/50">Workspace</p>
-      <p className="text-[12px] font-semibold text-white">
-        HC Case Research — IPC §34
-      </p>
-      <div className="flex items-center gap-1.5 rounded-md bg-white/5 px-2 py-1.5">
-        <Clock className="h-3 w-3 text-white/40" />
-        <span className="text-[9px] text-white/50">
-          18 hrs remaining · ₹2,400
-        </span>
-      </div>
-      <div className="flex gap-1.5">
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-[8px] font-bold text-white">
-          AK
-        </div>
-        <div className="rounded-tl-sm rounded-tr-lg rounded-br-lg bg-white/7 px-2 py-1.5 text-[9px] leading-relaxed text-white/75">
-          Found 3 relevant judgments from 2021. Uploading now.
-        </div>
-      </div>
-      <div className="flex flex-row-reverse gap-1.5">
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-700 text-[8px] font-bold text-white">
-          R
-        </div>
-        <div className="rounded-tl-lg rounded-tr-sm rounded-bl-lg bg-blue-500/15 px-2 py-1.5 text-[9px] leading-relaxed text-white/75">
-          Great, check the 2019 Bombay HC ruling too.
-        </div>
-      </div>
-      <div className="mt-auto flex flex-col gap-1">
-        {[
-          { done: true, text: "Research IPC §34 precedents" },
-          { done: true, text: "Review HC 2021 judgments" },
-          { done: false, text: "Draft case summary" },
-          { done: false, text: "Final review & delivery" },
-        ].map((item) => (
-          <div key={item.text} className="flex items-center gap-1.5 text-[9px]">
-            <div
-              className={`flex h-3 w-3 shrink-0 items-center justify-center rounded-sm border text-[7px] ${item.done ? "border-emerald-400 bg-emerald-400 text-white" : "border-white/20"}`}
-            >
-              {item.done && "✓"}
-            </div>
-            <span className={item.done ? "text-white/70" : "text-white/40"}>
-              {item.text}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function PaymentScreen() {
-  return (
-    <div className="flex h-full w-full flex-col gap-2 bg-[#f8f9fa] px-3 pt-7 pb-3">
-      <p className="text-[12px] font-bold text-gray-800">Escrow Payment</p>
-      <div className="py-3 text-center">
-        <span className="text-[24px] font-extrabold text-gray-900">₹2,400</span>
-        <span className="ml-1 text-[13px] text-gray-400">INR</span>
-      </div>
-      {[
-        { label: "Task", value: "HC Research — IPC §34" },
-        { label: "Clerk", value: "Aarav Kumar" },
-        { label: "Status", value: "✓ Work Approved", green: true },
-        { label: "Platform fee", value: "₹120" },
-      ].map((row) => (
-        <div
-          key={row.label}
-          className="flex items-center justify-between border-b border-gray-200 py-1 text-[9px]"
-        >
-          <span className="text-gray-400">{row.label}</span>
-          <span
-            className={`font-semibold ${row.green ? "text-emerald-600" : "text-gray-700"}`}
-          >
-            {row.value}
-          </span>
-        </div>
-      ))}
-      <div className="mt-auto rounded-lg border border-emerald-300 bg-emerald-50 py-2 text-center text-[10px] font-semibold text-emerald-600">
-        🔓 Funds released to clerk
-      </div>
-    </div>
-  )
-}
+const NOTIFICATIONS = [
+  {
+    icon: Building2,
+    app: "Cleriko · Case Board",
+    dotColor: "bg-blue-500",
+    title: "WP 4798/2022 — Hall 5, Sl. 42",
+    msg: "Your case is now listed. Bench 10 is in session. Be ready.",
+    time: "Just now",
+    borderColor: "border-l-blue-500",
+  },
+  {
+    icon: AlertTriangle,
+    app: "Cleriko · Urgent",
+    dotColor: "bg-red-500",
+    title: "RSA 728/2022 — called next",
+    msg: "Your matter is 2nd on the list. Hall 13, Bench 1. Move now.",
+    time: "2 min ago",
+    borderColor: "border-l-red-500",
+  },
+  {
+    icon: ClipboardList,
+    app: "Cleriko · Watchlist",
+    dotColor: "bg-amber-500",
+    title: "CRL.P 3993/2026 — added to board",
+    msg: "Dharwad bench. Sl. 58, List 2. Hearing expected after 11:30 AM.",
+    time: "14 min ago",
+    borderColor: "border-l-amber-500",
+  },
+  {
+    icon: CheckCircle2,
+    app: "Cleriko · Update",
+    dotColor: "bg-emerald-500",
+    title: "WP 8831/2026 — order passed",
+    msg: "Case disposed. Check the board for the full order details.",
+    time: "32 min ago",
+    borderColor: "border-l-emerald-500",
+  },
+]
 
 const STEPS = [
   {
     num: "01",
-    tag: "Post & Get Bids",
-    title: "Post a task. Get bids in hours.",
-    desc: "Describe the work, set a deadline and budget. Verified clerks bid — you pick the best fit.",
+    tag: "Post & Get Matched",
+    hookline: "A verified clerk is assigned to your task — instantly.",
+    title: "Post a task. Clerk assigned in minutes.",
+    desc: "Describe the work, set a deadline. Our system matches you with the best available verified clerk automatically — you just approve and pay after delivery.",
     icon: FileText,
     color: "text-blue-400",
     bgColor: "bg-blue-500/10",
@@ -352,9 +222,10 @@ const STEPS = [
   },
   {
     num: "02",
-    tag: "Collaborate",
+    tag: "Shared Workspace",
+    hookline: "Everything. One place.",
     title: "Work together in a shared workspace.",
-    desc: "Real-time chat, file sharing, checklists — everything in one place to get the job done.",
+    desc: "Real-time chat, file sharing, checklists — everything in one place to get the job done. End-to-end encrypted.",
     icon: MessageSquare,
     color: "text-violet-400",
     bgColor: "bg-violet-500/10",
@@ -363,8 +234,9 @@ const STEPS = [
   {
     num: "03",
     tag: "Secure Payment",
+    hookline: "Secure escrow. Always.",
     title: "Pay after. Protected by escrow.",
-    desc: "Money is held safely until you approve the work. No risk. No surprises. Just results.",
+    desc: "Money held safely until you approve the work. No risk. No surprises. Full control. Funds released only on your approval.",
     icon: Shield,
     color: "text-emerald-400",
     bgColor: "bg-emerald-500/10",
@@ -395,9 +267,9 @@ const FEATURES = [
     bg: "bg-amber-500/10",
   },
   {
-    icon: Clock,
-    title: "Deadline Tracking",
-    desc: "Always-visible timers so nothing slips through.",
+    icon: Bell,
+    title: "Instant Alerts",
+    desc: "Zero delay push notifications. Free, forever.",
     color: "text-violet-400",
     bg: "bg-violet-500/10",
   },
@@ -410,8 +282,8 @@ const FEATURES = [
   },
   {
     icon: BadgeCheck,
-    title: "Verified Clerks",
-    desc: "Every clerk is identity-verified and rated by peers.",
+    title: "Rate & Review",
+    desc: "Build real trust through verified ratings and reviews.",
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
   },
@@ -431,9 +303,13 @@ export function App() {
       <nav className="fixed top-0 right-0 left-0 z-50 border-b border-white/[0.06] bg-[#070A12]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="#" className="flex items-center gap-2.5">
-            <Scale className="h-6 w-6 text-blue-400" />
-            <span className="font-['Syne',sans-serif] text-xl font-extrabold tracking-tight">
-              Clerky<span className="text-blue-400">.</span>
+            <img
+              src="/logo.png"
+              alt="Cleriko"
+              className="h-7 w-auto opacity-80 brightness-0 invert"
+            />
+            <span className="font-['Playfair_Display',serif] text-xl font-bold tracking-tight">
+              Cleriko<span className="text-blue-400">.</span>
             </span>
           </a>
           <div className="hidden items-center gap-8 md:flex">
@@ -450,32 +326,29 @@ export function App() {
               Features
             </a>
             <a
+              href="#court"
+              className="text-sm text-white/50 transition hover:text-white"
+            >
+              Court Alerts
+            </a>
+            <a
               href="#security"
               className="text-sm text-white/50 transition hover:text-white"
             >
               Security
             </a>
           </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="#"
-              className="hidden text-sm text-white/60 transition hover:text-white sm:block"
-            >
-              Sign in
-            </a>
-            <a
-              href="#cta"
-              className="rounded-full bg-blue-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-400 hover:shadow-[0_0_24px_rgba(59,130,246,0.4)]"
-            >
-              Get Started
-            </a>
-          </div>
+          <a
+            href="#cta"
+            className="rounded-full bg-blue-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-400 hover:shadow-[0_0_24px_rgba(59,130,246,0.4)]"
+          >
+            Join Waitlist
+          </a>
         </div>
       </nav>
 
       {/* ===== HERO ===== */}
       <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-16">
-        {/* Background effects */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute top-[-20%] left-[-15%] h-[600px] w-[600px] rounded-full bg-blue-500/[0.08] blur-[120px]" />
           <div className="absolute right-[-10%] bottom-[-10%] h-[500px] w-[500px] rounded-full bg-violet-600/[0.06] blur-[100px]" />
@@ -499,7 +372,7 @@ export function App() {
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400" />
               <span className="text-xs font-medium tracking-[3px] text-blue-400 uppercase">
-                Legal Clerk Marketplace
+                Legal Infrastructure
               </span>
             </motion.div>
 
@@ -507,15 +380,15 @@ export function App() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.25 }}
-              className="font-['Syne',sans-serif] text-5xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
+              className="font-['Playfair_Display',serif] text-5xl leading-[1.1] font-bold tracking-tight sm:text-6xl lg:text-7xl"
             >
-              Professional
+              Meet the platform
               <br />
-              legal support,{" "}
+              lawyers{" "}
               <span className="relative">
-                <span className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
-                  on demand.
-                </span>
+                <em className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
+                  didn't know
+                </em>
                 <motion.span
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
@@ -527,6 +400,8 @@ export function App() {
                   className="absolute -bottom-1 left-0 h-1 w-full origin-left rounded-full bg-blue-500"
                 />
               </span>
+              <br />
+              they needed.
             </motion.h1>
 
             <motion.p
@@ -535,21 +410,33 @@ export function App() {
               transition={{ duration: 0.7, delay: 0.45 }}
               className="mt-6 text-lg leading-relaxed text-white/45 sm:text-xl"
             >
-              Post tasks, get bids from verified clerks, collaborate in a secure
-              workspace, and pay only when satisfied.
+              Legal work, delegated instantly. Post tasks, get matched with
+              verified clerks, and pay only when satisfied.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
+              transition={{ duration: 0.7, delay: 0.55 }}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-4 py-1.5"
+            >
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+              <span className="text-xs font-medium text-emerald-400">
+                Never miss a case update
+              </span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.65 }}
               className="mt-8 flex flex-col gap-4 sm:flex-row"
             >
               <a
                 href="#cta"
                 className="group inline-flex items-center gap-2 rounded-full bg-blue-500 px-7 py-3.5 text-base font-bold text-white transition-all hover:bg-blue-400 hover:shadow-[0_0_40px_rgba(59,130,246,0.45)]"
               >
-                Get Started Free
+                Join Waitlist
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
@@ -574,7 +461,10 @@ export function App() {
           >
             <div className="absolute -bottom-4 left-1/2 h-16 w-48 -translate-x-1/2 rounded-[50%] bg-blue-500/20 blur-[30px]" />
             <IPhoneMockup className="h-[420px] w-[210px]">
-              <DashboardScreen />
+              <ScreenImage
+                src="/ss-dashboard-watchlist.png"
+                alt="Cleriko dashboard"
+              />
             </IPhoneMockup>
           </motion.div>
         </div>
@@ -594,7 +484,7 @@ export function App() {
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-6 py-12 sm:py-16 md:grid-cols-4">
           {STATS.map((stat, i) => (
             <FadeUp key={stat.label} delay={i * 0.1} className="text-center">
-              <p className="font-['Syne',sans-serif] text-3xl font-extrabold text-white sm:text-4xl">
+              <p className="font-['Playfair_Display',serif] text-3xl font-bold text-white sm:text-4xl">
                 {stat.value}
               </p>
               <p className="mt-1 text-sm text-white/40">{stat.label}</p>
@@ -613,15 +503,15 @@ export function App() {
           <div className="mb-16 text-center sm:mb-20">
             <FadeUp>
               <p className="text-xs font-medium tracking-[4px] text-blue-400 uppercase">
-                How it works
+                Most people don't know this
               </p>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h2 className="mt-4 font-['Syne',sans-serif] text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 font-['Playfair_Display',serif] text-3xl font-bold sm:text-4xl lg:text-5xl">
                 Three steps to{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
+                <em className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
                   done.
-                </span>
+                </em>
               </h2>
             </FadeUp>
           </div>
@@ -635,23 +525,32 @@ export function App() {
                 >
                   <div className="absolute translate-x-10 rotate-6 opacity-60">
                     <IPhoneMockup className="h-[320px] w-[160px]">
-                      <TaskPostScreen />
+                      <ScreenImage
+                        src="/ss-select-service.png"
+                        alt="Select service"
+                      />
                     </IPhoneMockup>
                   </div>
                   <div className="relative -translate-x-2 -rotate-3">
                     <IPhoneMockup className="h-[320px] w-[160px]">
-                      <BidsScreen />
+                      <ScreenImage
+                        src="/ss-onboarding-clerky.png"
+                        alt="Cleriko onboarding"
+                      />
                     </IPhoneMockup>
                   </div>
                 </div>,
                 <div key="step1" className="flex items-center justify-center">
                   <IPhoneMockup className="h-[380px] w-[190px]">
-                    <WorkspaceScreen />
+                    <ScreenImage
+                      src="/ss-clerk-dashboard.png"
+                      alt="Clerk workspace"
+                    />
                   </IPhoneMockup>
                 </div>,
                 <div key="step2" className="flex items-center justify-center">
                   <IPhoneMockup className="h-[380px] w-[190px]">
-                    <PaymentScreen />
+                    <ScreenImage src="/ss-payment.png" alt="Escrow payment" />
                   </IPhoneMockup>
                 </div>,
               ]
@@ -665,7 +564,7 @@ export function App() {
                 >
                   <div className="max-w-md flex-1">
                     <FadeUp>
-                      <span className="font-['Syne',sans-serif] text-7xl font-extrabold text-white/[0.04]">
+                      <span className="font-['Playfair_Display',serif] text-7xl font-bold text-white/[0.04]">
                         {step.num}
                       </span>
                     </FadeUp>
@@ -681,8 +580,13 @@ export function App() {
                         </span>
                       </div>
                     </FadeUp>
+                    <FadeUp delay={0.15}>
+                      <p className="mt-3 text-sm font-medium text-blue-400/80">
+                        {step.hookline}
+                      </p>
+                    </FadeUp>
                     <FadeUp delay={0.2}>
-                      <h3 className="mt-4 font-['Syne',sans-serif] text-2xl leading-tight font-extrabold sm:text-3xl lg:text-4xl">
+                      <h3 className="mt-3 font-['Playfair_Display',serif] text-2xl leading-tight font-bold sm:text-3xl lg:text-4xl">
                         {step.title}
                       </h3>
                     </FadeUp>
@@ -709,23 +613,31 @@ export function App() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl">
-          <div className="mb-16 text-center">
+          <div className="mb-6 text-center">
+            <FadeUp>
+              <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full bg-white/[0.05] px-4 py-1.5">
+                <Zap className="h-3.5 w-3.5 text-amber-400" />
+                <span className="text-xs font-semibold tracking-[2px] text-white/60 uppercase">
+                  The real game changer
+                </span>
+              </div>
+            </FadeUp>
             <FadeUp>
               <p className="text-xs font-medium tracking-[4px] text-blue-400 uppercase">
-                Features
+                Shared Workspace
               </p>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h2 className="mt-4 font-['Syne',sans-serif] text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-                Everything you need,{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                  nothing you don't.
-                </span>
+              <h2 className="mt-4 font-['Playfair_Display',serif] text-3xl font-bold sm:text-4xl lg:text-5xl">
+                Everything you need.{" "}
+                <em className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                  One place.
+                </em>
               </h2>
             </FadeUp>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, i) => (
               <FadeUp key={f.title} delay={i * 0.08}>
                 <div className="group rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 transition-all hover:border-white/[0.12] hover:bg-white/[0.04]">
@@ -763,24 +675,24 @@ export function App() {
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-1">
                   <Shield className="h-3.5 w-3.5 text-emerald-400" />
                   <span className="text-xs font-medium tracking-[3px] text-emerald-400 uppercase">
-                    Escrow
+                    Wait till you see this
                   </span>
                 </div>
               </FadeUp>
               <FadeUp delay={0.1}>
-                <h2 className="mt-5 font-['Syne',sans-serif] text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">
+                <h2 className="mt-5 font-['Playfair_Display',serif] text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
                   Pay{" "}
-                  <span className="bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
+                  <em className="bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
                     after.
-                  </span>
+                  </em>
                   <br />
-                  Always protected.
+                  Secure escrow. Always.
                 </h2>
               </FadeUp>
               <FadeUp delay={0.2}>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-white/40">
-                  Money is held safely in escrow until you approve the work. No
-                  risk. No surprises. Funds are released only on your approval.
+                  Money held safely until you approve the work. No risk. No
+                  surprises. Full control. Funds released only on your approval.
                 </p>
               </FadeUp>
               <FadeUp delay={0.3}>
@@ -804,10 +716,121 @@ export function App() {
               <div className="relative">
                 <div className="absolute -inset-8 rounded-full bg-emerald-500/[0.08] blur-[50px]" />
                 <IPhoneMockup className="relative h-[400px] w-[200px]">
-                  <PaymentScreen />
+                  <ScreenImage src="/ss-payment1.png" alt="Escrow payment" />
                 </IPhoneMockup>
               </div>
             </ScaleUp>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== COURT DISPLAY BOARD ALERTS ===== */}
+      <section
+        id="court"
+        className="relative overflow-hidden px-6 py-24 sm:py-32"
+      >
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-blue-500/[0.04] blur-[100px]" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-20">
+            <div className="flex-1">
+              <FadeUp>
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/[0.06] px-3 py-1">
+                  <Bell className="h-3.5 w-3.5 text-blue-400" />
+                  <span className="text-xs font-medium tracking-[3px] text-blue-400 uppercase">
+                    Never miss a hearing
+                  </span>
+                </div>
+              </FadeUp>
+              <FadeUp delay={0.1}>
+                <h2 className="mt-5 font-['Playfair_Display',serif] text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
+                  Your court.
+                  <br />
+                  <em className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
+                    Live on your phone.
+                  </em>
+                </h2>
+              </FadeUp>
+              <FadeUp delay={0.2}>
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-white/40">
+                  Add any case to your watchlist. The moment it appears on a
+                  court display board — across Bengaluru, Dharwad, or Kalaburagi
+                  — you get an instant alert. Free, forever.
+                </p>
+              </FadeUp>
+              <FadeUp delay={0.3}>
+                <div className="mt-8 flex flex-col gap-4">
+                  {[
+                    {
+                      icon: Building2,
+                      title: "Live court display board",
+                      desc: "Scraped in real-time, multiple benches",
+                    },
+                    {
+                      icon: Bell,
+                      title: "Instant case alerts",
+                      desc: "Push · Email · SMS — your choice",
+                    },
+                    {
+                      icon: ClipboardList,
+                      title: "Personal watchlist",
+                      desc: "Track hall, stage, bench — all in one place",
+                    },
+                  ].map((feat) => (
+                    <div key={feat.title} className="flex items-start gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.05]">
+                        <feat.icon className="h-4 w-4 text-blue-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-white">
+                          {feat.title}
+                        </p>
+                        <p className="text-sm text-white/40">{feat.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </FadeUp>
+            </div>
+
+            <div className="flex-1">
+              <div className="flex flex-col gap-3">
+                {NOTIFICATIONS.map((notif, i) => (
+                  <FadeUp key={notif.title} delay={i * 0.15}>
+                    <div
+                      className={`rounded-xl border border-l-[3px] border-white/[0.06] ${notif.borderColor} bg-white/[0.02] p-4 transition-all hover:bg-white/[0.04]`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.05]">
+                          <notif.icon className="h-4 w-4 text-white/50" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="mb-1 flex items-center gap-1.5">
+                            <span
+                              className={`h-[5px] w-[5px] animate-pulse rounded-full ${notif.dotColor}`}
+                            />
+                            <span className="text-[10px] tracking-wider text-white/30 uppercase">
+                              {notif.app}
+                            </span>
+                          </div>
+                          <p className="text-sm font-semibold text-white">
+                            {notif.title}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-white/40">
+                            {notif.msg}
+                          </p>
+                          <p className="mt-1 text-[10px] text-white/20">
+                            {notif.time}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </FadeUp>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -822,7 +845,7 @@ export function App() {
               </p>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h2 className="mt-4 font-['Syne',sans-serif] text-3xl font-extrabold sm:text-4xl">
+              <h2 className="mt-4 font-['Playfair_Display',serif] text-3xl font-bold sm:text-4xl">
                 What our users say
               </h2>
             </FadeUp>
@@ -833,7 +856,7 @@ export function App() {
               {
                 name: "Adv. Raghav Mehta",
                 role: "Corporate Lawyer, Mumbai",
-                text: "Clerky has completely changed how I handle overflow work. I post a task, get bids within hours, and the quality has been outstanding.",
+                text: "Cleriko has completely changed how I handle overflow work. I post a task, get bids within hours, and the quality has been outstanding.",
               },
               {
                 name: "Priya Subramanian",
@@ -883,15 +906,15 @@ export function App() {
         <div className="mx-auto max-w-5xl">
           <div className="mb-16 text-center">
             <FadeUp>
-              <h2 className="font-['Syne',sans-serif] text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+              <h2 className="font-['Playfair_Display',serif] text-3xl font-bold sm:text-4xl lg:text-5xl">
                 Built for{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
+                <em className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
                   lawyers
-                </span>{" "}
+                </em>{" "}
                 and{" "}
-                <span className="bg-gradient-to-r from-amber-400 to-amber-500 bg-clip-text text-transparent">
+                <em className="bg-gradient-to-r from-amber-400 to-amber-500 bg-clip-text text-transparent">
                   clerks
-                </span>
+                </em>
               </h2>
             </FadeUp>
           </div>
@@ -902,7 +925,7 @@ export function App() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10">
                   <Users className="h-6 w-6 text-blue-400" />
                 </div>
-                <h3 className="font-['Syne',sans-serif] text-xl font-bold">
+                <h3 className="font-['Playfair_Display',serif] text-xl font-bold">
                   For Lawyers
                 </h3>
                 <ul className="mt-4 flex flex-col gap-2.5">
@@ -929,7 +952,7 @@ export function App() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10">
                   <Zap className="h-6 w-6 text-amber-400" />
                 </div>
-                <h3 className="font-['Syne',sans-serif] text-xl font-bold">
+                <h3 className="font-['Playfair_Display',serif] text-xl font-bold">
                   For Clerks
                 </h3>
                 <ul className="mt-4 flex flex-col gap-2.5">
@@ -971,41 +994,69 @@ export function App() {
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <ScaleUp>
-            <Scale className="mx-auto h-14 w-14 text-blue-400/60" />
+            <div className="mx-auto flex items-center justify-center gap-3">
+              <img
+                src="/logo.png"
+                alt="Cleriko"
+                className="h-14 w-auto opacity-60 brightness-0 invert"
+              />
+              <span className="font-['Playfair_Display',serif] text-4xl font-bold text-white">
+                Cleriko<span className="text-blue-400">.</span>
+              </span>
+            </div>
           </ScaleUp>
 
+          <FadeUp delay={0.1}>
+            <p className="mt-6 text-xs font-medium tracking-[4px] text-blue-400 uppercase">
+              Legal work, reimagined
+            </p>
+          </FadeUp>
+
           <FadeUp delay={0.15}>
-            <h2 className="mt-6 font-['Syne',sans-serif] text-4xl leading-tight font-extrabold sm:text-5xl lg:text-6xl">
-              Legal work.
+            <h2 className="mt-4 font-['Playfair_Display',serif] text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
+              Delegate instantly.
               <br />
-              <span className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
-                Done right.
-              </span>
+              <em className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">
+                Get it done.
+              </em>
             </h2>
           </FadeUp>
 
           <FadeUp delay={0.25}>
             <p className="mt-4 text-lg text-white/40">
-              For lawyers who value their time. For clerks who value their
-              craft.
+              India's first verified clerk marketplace for lawyers.
             </p>
           </FadeUp>
 
-          <FadeUp delay={0.35}>
-            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <a
-                href="#"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-blue-500 px-8 py-4 text-lg font-bold text-white shadow-[0_0_40px_rgba(59,130,246,0.3)] transition-all hover:bg-blue-400 hover:shadow-[0_0_60px_rgba(59,130,246,0.5)]"
-              >
-                Get Started Free
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </a>
+          <FadeUp delay={0.3}>
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
+              {[
+                { label: "Verified clerks", color: "bg-emerald-500" },
+                { label: "Escrow protected", color: "bg-blue-500" },
+                { label: "Case board alerts", color: "bg-amber-500" },
+              ].map((chip) => (
+                <div
+                  key={chip.label}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-4 py-1.5"
+                >
+                  <span
+                    className={`h-[5px] w-[5px] rounded-full ${chip.color}`}
+                  />
+                  <span className="text-xs text-white/50">{chip.label}</span>
+                </div>
+              ))}
+            </div>
+          </FadeUp>
+
+          <FadeUp delay={0.4}>
+            <div className="mt-10 flex justify-center">
+              <WaitlistForm />
             </div>
           </FadeUp>
 
           <FadeIn delay={0.6}>
             <p className="mt-8 text-xs tracking-[3px] text-white/15 uppercase">
-              clerky · legal clerk marketplace
+              cleriko · legal clerk marketplace
             </p>
           </FadeIn>
         </div>
@@ -1015,9 +1066,13 @@ export function App() {
       <footer className="border-t border-white/[0.06] px-6 py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2">
-            <Scale className="h-5 w-5 text-blue-400" />
-            <span className="font-['Syne',sans-serif] text-base font-extrabold">
-              Clerky<span className="text-blue-400">.</span>
+            <img
+              src="/logo.png"
+              alt="Cleriko"
+              className="h-5 w-auto opacity-60 brightness-0 invert"
+            />
+            <span className="font-['Playfair_Display',serif] text-base font-bold">
+              Cleriko<span className="text-blue-400">.</span>
             </span>
           </div>
           <div className="flex items-center gap-6">
@@ -1041,7 +1096,7 @@ export function App() {
             </a>
           </div>
           <p className="text-xs text-white/20">
-            &copy; {new Date().getFullYear()} Clerky. All rights reserved.
+            &copy; {new Date().getFullYear()} Cleriko. All rights reserved.
           </p>
         </div>
       </footer>
